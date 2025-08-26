@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Strength and Conditioning sessions Groups L and P</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+        .confirmation {
+            display: none;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Strength and Conditioning sessions Groups L and P</h1>
+    <p>South Cheshire Boxing, Mirion Street Crewe CW1 2AP</p>
+    <p>£5 per session. Maximum 24 people per session.</p>
+    <form id="bookingForm">
+        <div class="form-group">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" required><br>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br>
+        </div>
+        <div class="checkbox-group">
+            <p>Please select the sessions you are able to attend:</p>
+            <div>
+                <input type="checkbox" id="Monday_1st_Sept" name="sessions" value="Monday 1st Sept" onchange="checkLimit('Monday_1st_Sept')">
+                <label for="Monday_1st_Sept">Monday 1st Sept</label> (<span id="Monday_1st_Sept_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_15th_Sept" name="sessions" value="Monday 15th Sept" onchange="checkLimit('Monday_15th_Sept')">
+                <label for="Monday_15th_Sept">Monday 15th Sept</label> (<span id="Monday_15th_Sept_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_29th_Sept" name="sessions" value="Monday 29th Sept" onchange="checkLimit('Monday_29th_Sept')">
+                <label for="Monday_29th_Sept">Monday 29th Sept</label> (<span id="Monday_29th_Sept_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_13th_Oct" name="sessions" value="Monday 13th Oct" onchange="checkLimit('Monday_13th_Oct')">
+                <label for="Monday_13th_Oct">Monday 13th Oct</label> (<span id="Monday_13th_Oct_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_3rd_Nov" name="sessions" value="Monday 3rd Nov" onchange="checkLimit('Monday_3rd_Nov')">
+                <label for="Monday_3rd_Nov">Monday 3rd Nov</label> (<span id="Monday_3rd_Nov_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_17th_Nov" name="sessions" value="Monday 17th Nov" onchange="checkLimit('Monday_17th_Nov')">
+                <label for="Monday_17th_Nov">Monday 17th Nov</label> (<span id="Monday_17th_Nov_count">0</span>/24)
+            </div>
+            <div>
+                <input type="checkbox" id="Monday_1st_Dec" name="sessions" value="Monday 1st Dec" onchange="checkLimit('Monday_1st_Dec')">
+                <label for="Monday_1st_Dec">Monday 1st Dec</label> (<span id="Monday_1st_Dec_count">0</span>/24)
+            </div>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+    <p class="confirmation" id="confirmationMessage">Thank you! Your booking has been submitted.</p>
+
+    <script>
+        const sessionLimits = {
+            "Monday_1st_Sept": 0,
+            "Monday_15th_Sept": 0,
+            "Monday_29th_Sept": 0,
+            "Monday_13th_Oct": 0,
+            "Monday_3rd_Nov": 0,
+            "Monday_17th_Nov": 0,
+            "Monday_1st_Dec": 0,
+        };
+
+        function checkLimit(sessionId) {
+            const checkbox = document.getElementById(sessionId);
+            const countSpan = document.getElementById(sessionId + "_count");
+            if (checkbox.checked) {
+                sessionLimits[sessionId]++;
+            } else {
+                sessionLimits[sessionId]--;
+            }
+            countSpan.textContent = sessionLimits[sessionId];
+            if (sessionLimits[sessionId] >= 24) {
+                checkbox.disabled = true;
+            }
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            document.getElementById("confirmationMessage").style.display = "block";
+        });
+    </script>
+</body>
+</html>
